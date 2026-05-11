@@ -108,3 +108,22 @@ async def resilient_async_view(request):
     }
 
     return JsonResponse(response_data)
+
+def index_view(request):
+    links = {
+        "Benchmark Dashboard": "/",
+        "1. Synchronous View (Baseline)": "/sync/",
+        "2. Naive Async (Common Pitfall)": "/naive-async/",
+        "3. True Async (High Performance)": "/true-async/",
+        "4. Synchronous Error demonstration": "/sync-error/",
+        "5. Resilient Async (Error Handling)": "/resilient-async/",
+    }
+    
+    html = "<h1>Async Django Benchmark Dashboard</h1><ul>"
+    for label, url in links.items():
+        html += f'<li><a href="{url}">{label}</a></li>'
+    html += "</ul>"
+    html += "<p>Refer to benchmarking_report.md for performance analysis.</p>"
+    
+    from django.http import HttpResponse
+    return HttpResponse(html)

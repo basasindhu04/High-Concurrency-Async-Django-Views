@@ -1,0 +1,16 @@
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+sync_bench.txt
+naive_bench.txt
+true_bench_wsgi.txt
+true_bench_asgi.txt
+sync_bench_asgi.txt
+naive_bench_asgi.txt
+results.txt
+verify_endpoints.py
+node_modules/
+.vscode/
+.idea/
+*.log

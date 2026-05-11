@@ -60,13 +60,6 @@ async def true_async_view(request):
         db_results, resp1, resp2 = await asyncio.gather(
             db_task,
             api_one_task,
-            api_one_task, # Wait, I should call source two here
-            api_two_task
-        )
-        # Wait, I added api_one_task twice by mistake in the draft, fixing:
-        db_results, resp1, resp2 = await asyncio.gather(
-            db_task,
-            api_one_task,
             api_two_task
         )
 

@@ -1,0 +1,51 @@
+services:
+  django_app:
+    build:
+      context: ./django_app
+    ports:
+      - "8000:8000"
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - SERVER_MODE=${SERVER_MODE:-wsgi}
+    depends_on:
+      db:
+        condition: service_healthy
+      mock_api:
+        condition: service_healthy
+    networks:
+      - async_net
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - async_net
+
+  mock_api:
+    build:
+      context: ./mock_api
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/api/data_source_one').read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - async_net
+
+networks:
+  async_net:
+    driver: bridge
